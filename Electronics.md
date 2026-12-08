@@ -27,7 +27,7 @@ Many modules label the SPI pins as **SDA** and **SCL**, which makes them look li
 
 ![ESP32 DEVKIT1 30-pin pinout](https://github.com/lascoytbg/orbital-arcade/blob/main/electronics/image.jpg)
 
-GPIO 16 is not broken out on this board. Colors: blue = SPI/TFT, green = SD, orange = OPL2, purple = encoder, red = play button, yellow = WS2812.
+Colors: blue = SPI/TFT, green = SD, orange = OPL2, purple = encoder, red = play button, yellow = WS2812.
 
 ### Full pinout
 | Function | GPIO | Notes |
