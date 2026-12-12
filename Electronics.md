@@ -37,7 +37,7 @@ Colors: blue = SPI/TFT, green = SD, orange = OPL2, purple = encoder, red = play 
 | TFT RST | 4 | |
 | TFT MOSI | 23 | TFT only (VSPI) |
 | TFT SCK | 18 | TFT only (VSPI) |
-| SD MOSI | 17 | SD only (HSPI) |
+| SD MOSI (TX2) | 17 | SD only (HSPI). Silkscreen **TX2** on this board |
 | SD SCK | 12 | SD only (HSPI). Strapping pin, used as clock so it idles low |
 | SD MISO | 19 | SD only |
 | SD CS | 13 | |
