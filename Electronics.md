@@ -35,9 +35,11 @@ Colors: blue = SPI/TFT, green = SD, orange = OPL2, purple = encoder, red = play 
 | TFT CS | 5 | |
 | TFT DC | 2 | |
 | TFT RST | 4 | |
-| **SPI MOSI** | **23** | Shared: TFT + SD |
-| **SPI SCK** | **18** | Shared: TFT + SD |
-| **SPI MISO** | **19** | SD card |
+| TFT MOSI | 23 | TFT only (VSPI) |
+| TFT SCK | 18 | TFT only (VSPI) |
+| SD MOSI | 17 | SD only (HSPI) |
+| SD SCK | 12 | SD only (HSPI). Strapping pin, used as clock so it idles low |
+| SD MISO | 19 | SD only |
 | SD CS | 13 | |
 | WS2812 data | 27 | |
 | Play button | 32 | Active low, INPUT_PULLUP |
@@ -51,13 +53,15 @@ Colors: blue = SPI/TFT, green = SD, orange = OPL2, purple = encoder, red = play 
 | OPL2 DATA | 22 | Cheerful board (bit-banged) |
 | OPL2 SHIFT | 26 | Cheerful board (bit-banged) |
 
-### Shared SPI (TFT + SD)
-Both devices share MOSI (23) and SCK (18). Only CS lines differ.
+### Separate SPI buses
+The TFT and the SD card no longer share a bus.
 
-| Device | CS | MISO |
-|--------|----|------|
-| TFT | 5 | - |
-| SD card | 13 | 19 |
+| Bus | Device | MOSI | SCK | MISO | CS |
+|-----|--------|------|-----|------|----|
+| VSPI | TFT | 23 | 18 | - | 5 |
+| HSPI | SD card | 17 | 12 | 19 | 13 |
+
+D12 is a strapping pin, so it is the SD clock and idles low. Jukebox uses this split. Other sketches still use the old shared wiring until they are updated.
 
 ### Cheerful Electronics OPL2 Audio Board
 | Board pin | ESP32 |
@@ -86,9 +90,9 @@ Both devices share MOSI (23) and SCK (18). Only CS lines differ.
 |--------|-------|
 | VCC | 3.3V |
 | GND | GND |
-| MOSI | 23 |
+| MOSI | 17 |
 | MISO | 19 |
-| SCK | 18 |
+| SCK | 12 |
 | CS | 13 |
 
 ### Encoder debounce (recommended)
